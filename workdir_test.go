@@ -88,6 +88,12 @@ func TestCodexWindowsWorkdir(t *testing.T) {
 		eq(t, gitDirs(a), "git.stage@C:/Users/me/wt", "git.stage@E:/other")
 	}
 
+	// A UNC workdir keeps its volume through resource resolution.
+	a = run(windows(nativeInv("c", "exec_command", `{"cmd":"git add a","workdir":"\\\\host\\share\\repo"}`)))
+	eq(t, gitDirs(a), "git.stage@//host/share/repo")
+	a = run(windows(nativeInv("c", "exec_command", `{"cmd":"git -C ../.. add a","workdir":"\\\\host\\share\\repo"}`)))
+	eq(t, gitDirs(a), "git.stage@//host/share/")
+
 	// Without the Windows flavor the drive path stays relative to the
 	// invocation's directory, as before.
 	a = run(nativeInv("c", "exec_command", `{"cmd":"git add a","workdir":"C:/wt"}`))

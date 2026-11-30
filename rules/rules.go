@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"path"
 	"sort"
+	"strings"
 
 	"github.com/baum-ai/agentcmd/model"
 )
@@ -225,7 +226,22 @@ func resolve(cwdKnowledge model.Knowledge, cwd, p string) string {
 	if cwd == "" {
 		return ""
 	}
-	return path.Join(cwd, p)
+	return JoinDir(cwd, p)
+}
+
+// JoinDir joins a relative path onto a directory lexically, like path.Join,
+// but keeps a UNC volume (`//host/share`, from a Windows working directory)
+// intact: the leading double slash is kept and `..` does not climb above the
+// share.
+func JoinDir(dir, p string) string {
+	if strings.HasPrefix(dir, "//") && len(dir) > 2 && dir[2] != '/' {
+		if host, after, ok := strings.Cut(dir[2:], "/"); ok && host != "" {
+			if share, tail, _ := strings.Cut(after, "/"); share != "" {
+				return "//" + host + "/" + share + path.Join("/"+tail, p)
+			}
+		}
+	}
+	return path.Join(dir, p)
 }
 
 // NewAction builds an action with static evidence; the engine fills ID, node

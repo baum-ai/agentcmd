@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "id": "an_faa82e4841fef22fce60ddb7",
+  "id": "an_54aae334d57ed60cf5504a52",
   "invocation": "shell",
   "versions": {
-    "analyzer": "1.1.0",
+    "analyzer": "1.2.0",
     "ruleset": "8ebedd4b9ce62544/9e41843a7a1229c7",
     "shell_parser": "mvdan.cc/sh/v3@v3.14.1"
   },

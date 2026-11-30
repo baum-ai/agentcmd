@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-11-30
+
+The analyzer version is 1.2.0, so analysis IDs change. The JSON schema is
+unchanged at 1.0.0.
 
 - With `ExecutionContext.PathFlavor` set to `windows`, a Codex `workdir`
   (`exec_command`, `shell` and code-mode `exec`) that is a drive path
@@ -9,8 +12,7 @@
   directory. A relative one joins the invocation's directory with forward
   slashes; a rooted one (`\repo`) takes that directory's drive; a
   drive-relative one (`C:repo`) is unknown unless that directory is on the
-  same drive. Without the flavor nothing changes. The analyzer version bumps
-  at release.
+  same drive. Without the flavor nothing changes.
 - A Python or JavaScript parse stopped by its two-second wall-clock budget
   now makes `Analyze` return the analysis with an error wrapping
   `ErrPartial` and the new `ErrTimeLimit`. Whether a parse reaches that

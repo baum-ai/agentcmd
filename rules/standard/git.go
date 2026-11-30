@@ -40,7 +40,7 @@ var gitRule = rules.Rule{
 					expr = []string{c.Text}
 					dir = model.Value{Knowledge: model.KnowledgeDerived, Text: path.Clean(c.Text), Assumptions: []string{"working directory set by git -C"}}
 				case c.Concrete() && dir.Concrete():
-					dir = model.Value{Knowledge: model.KnowledgeDerived, Text: path.Join(dir.Text, c.Text), Assumptions: []string{"working directory set by git -C"}}
+					dir = model.Value{Knowledge: model.KnowledgeDerived, Text: rules.JoinDir(dir.Text, c.Text), Assumptions: []string{"working directory set by git -C"}}
 				default:
 					dir = model.Unknown()
 				}
